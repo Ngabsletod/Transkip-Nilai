@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transkip Blarak - Manajemen Transkrip Nilai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="app-logo">
+                <span class="logo-icon">📋</span>
+            </div>
+            <div class="app-name">
+                <h1>Transkip</h1>
+                <p>Blarak</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-tab="dashboard">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9m-9 4l4 2m-8-2l4-2"/>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-tab="analytics">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+                <span>Analytics</span>
+            </button>
+            <button class="nav-item" data-tab="validation">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>Validasi</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m3.08-3.08l4.24-4.24M19 12h6m-12 6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                </svg>
+                <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Header with Search -->
+        <header class="header">
+            <div class="header-left">
+                <h2 id="pageTitle">Dashboard</h2>
+                <p id="pageSubtitle">Kelola transkrip nilai Anda</p>
+            </div>
+            <div class="header-search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="headerSearch" placeholder="Cari atau ketik perintah...">
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-layout">
+                    <!-- Left Column -->
+                    <div class="left-panel">
+                        <!-- Input Nilai Section -->
+                        <div class="card">
+                            <h2 class="card-title">Input Nilai Mata Kuliah</h2>
+                            <input type="text" id="searchInput" placeholder="Cari mata kuliah..." class="search-input">
+                            <div id="coursesList" class="courses-list"></div>
+                        </div>
+
+                        <!-- Transkrip Table -->
+                        <div class="card">
+                            <h3 class="card-subtitle">Daftar Transkrip Nilai</h3>
+                            <div class="table-wrapper">
+                                <table class="transcript-table">
+                                    <thead>
+                                        <tr>
+                                            <th>No</th>
+                                            <th>Mata Kuliah</th>
+                                            <th>SKS</th>
+                                            <th>Nilai</th>
+                                            <th>Point</th>
+                                            <th>Bobot</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transcriptBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="right-panel">
+                        <!-- IPK Card -->
+                        <div class="card ipk-card">
+                            <p class="ipk-label">Indeks Prestasi Kumulatif</p>
+                            <p id="ipkValue" class="ipk-value">0.00</p>
+                            <p id="coursesCompleted" class="ipk-info">0 / 9 mata kuliah</p>
+                        </div>
+
+                        <!-- Status SKS -->
+                        <div class="card">
+                            <h3 class="card-subtitle">Status SKS</h3>
+                            <div class="status-list">
+                                <div class="status-row">
+                                    <span class="status-label">Total SKS Ditempuh</span>
+                                    <span id="completedSKS" class="status-val">0</span>
+                                </div>
+                                <div class="status-row">
+                                    <span class="status-label">Total SKS Harus</span>
+                                    <span id="totalSKS" class="status-val">28</span>
+                                </div>
+                                <div class="status-row">
+                                    <span class="status-label">SKS Belum Ditempuh</span>
+                                    <span id="remainingSKS" class="status-val remaining">28</span>
+                                </div>
+                            </div>
+                            <div class="progress-section">
+                                <div class="progress-bar">
+                                    <div id="progressFill" class="progress-fill"></div>
+                                </div>
+                                <p id="progressText" class="progress-label">0% Selesai</p>
+                            </div>
+                        </div>
+
+                        <!-- Grade Distribution -->
+                        <div class="card">
+                            <h3 class="card-subtitle">Distribusi Nilai</h3>
+                            <div id="gradeDistribution" class="grade-bars"></div>
+                        </div>
+
+                        <!-- Requirements -->
+                        <div class="card">
+                            <h3 class="card-subtitle">Persyaratan Kelulusan</h3>
+                            <div id="requirementsList" class="req-checklist"></div>
+                        </div>
+
+                        <!-- Export Actions -->
+                        <div class="card">
+                            <h3 class="card-subtitle">Cetak / Export</h3>
+                            <div class="btn-group">
+                                <button id="exportPdf" class="btn btn-primary">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    Export PDF
+                                </button>
+                                <button id="exportExcel" class="btn btn-secondary">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    Export Excel
+                                </button>
+                                <button id="exportScreenshot" class="btn btn-tertiary">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    </svg>
+                                    Screenshot
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analytics" class="tab-content">
+                <div class="analytics-layout">
+                    <div class="card">
+                        <h3 class="card-subtitle">Indeks Prestasi per Semester</h3>
+                        <canvas id="semesterChart" class="chart"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-subtitle">Nilai Setiap Mata Kuliah</h3>
+                        <canvas id="gradesChart" class="chart"></canvas>
+                    </div>
+
+                    <div class="card full-width">
+                        <h3 class="card-subtitle">Distribusi SKS: Wajib vs Belum Ditempuh</h3>
+                        <canvas id="sksPieChart" class="chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation Tab -->
+            <div id="validation" class="tab-content">
+                <div class="validation-layout">
+                    <div id="validationContainer"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden print area -->
+    <div id="transcriptPrint" class="hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
